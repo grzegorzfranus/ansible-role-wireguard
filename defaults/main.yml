@@ -55,8 +55,11 @@ wireguard_network: "10.8.0.0/24"
 # Valid values: host IPv4 CIDR string inside wireguard_network (e.g. "10.8.0.11/24")
 wireguard_address: ""
 
-# Endpoint address or FQDN used by peers to initiate tunnel connections
-# Valid values: IP address or FQDN string (defaults to ansible_host)
+# Endpoint address or FQDN used by peers to initiate tunnel connections.
+# Set to "" on a host behind NAT that peers cannot reach: peers then render no
+# Endpoint for it, so that host must initiate the connections, and the peers it
+# talks to need wireguard_persistent_keepalive > 0 so its NAT mapping stays open.
+# Valid values: IP address, FQDN string, or "" (defaults to ansible_host)
 wireguard_endpoint: "{{ ansible_host | default(inventory_hostname) }}"
 
 # Optional Maximum Transmission Unit (MTU) for the WireGuard interface (omit for default)

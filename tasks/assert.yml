@@ -113,9 +113,8 @@
     that:
       - wireguard_endpoint is defined
       - wireguard_endpoint is string
-      - wireguard_endpoint | length > 0
-    fail_msg: "wireguard_endpoint must be a non-empty IP or FQDN string"
-    success_msg: "wireguard_endpoint validated for {{ inventory_hostname }}: {{ wireguard_endpoint }}"
+    fail_msg: "wireguard_endpoint must be a string: an IP, an FQDN, or an empty string for a host without a public endpoint that only initiates connections"
+    success_msg: "wireguard_endpoint validated for {{ inventory_hostname }}: {{ wireguard_endpoint if (wireguard_endpoint | length > 0) else 'no public endpoint (initiates connections only)' }}"
   when: wireguard_state | lower != 'absent'
 
 - name: WireGuard | assert | Validate wireguard_mtu
