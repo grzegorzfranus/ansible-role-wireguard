@@ -196,6 +196,25 @@ WireGuard cryptokey routing rejects a configuration whose peers declare overlapp
 needs `wireguard_enable_forwarding: true` and a host firewall policy that permits the transit,
 neither of which follows automatically from declaring the network.
 
+### Hosts Behind NAT
+
+Set `wireguard_endpoint: ""` on a host behind NAT that has no reachable public address. Every other host in the mesh then renders that peer without an `Endpoint` line. The NAT host itself still renders `Endpoint` lines for every peer that has one and initiates those tunnels outbound. Because the role reads `PersistentKeepalive` from each remote peer's own `wireguard_persistent_keepalive` variable, set `wireguard_persistent_keepalive` greater than `0` on the public peers so the NAT mapping stays open for return traffic.
+
+```yaml
+all:
+  children:
+    wireguard:
+      hosts:
+        public.example.com:
+          ansible_host: 192.0.2.11
+          wireguard_address: 10.8.0.11/24
+          wireguard_persistent_keepalive: 25
+        laptop.example.com:
+          ansible_host: 192.0.2.12
+          wireguard_address: 10.8.0.12/24
+          wireguard_endpoint: ""
+```
+
 ---
 
 ## 📊 Variables
@@ -218,7 +237,7 @@ neither of which follows automatically from declaring the network.
 | `wireguard_port` | UDP listening port for WireGuard service | `51820` |
 | `wireguard_network` | WireGuard mesh network CIDR subnet | `'10.8.0.0/24'` |
 | `wireguard_address` | Per-host IP address with prefix inside mesh network | `""` |
-| `wireguard_endpoint` | Public IP or FQDN used by peers to connect to this host | `"{{ ansible_host }}"` |
+| `wireguard_endpoint` | Public IP or FQDN used by peers to connect to this host, or `""` for a host behind NAT (no public endpoint) | `"{{ ansible_host }}"` |
 | `wireguard_mtu` | Optional interface MTU size (null uses system default) | `null` |
 | `wireguard_persistent_keepalive` | Keepalive interval in seconds (0 disables keepalive) | `0` |
 | `wireguard_enable_forwarding` | Enable kernel IPv4 packet forwarding via sysctl | `false` |

@@ -70,6 +70,20 @@
         fail_msg: "wg0.conf does not contain expected Interface and Peer mesh parameters"
         success_msg: "wg0.conf content verified successfully"
 
+    - name: Verify | Assert NAT peer omits Endpoint while public peer retains Endpoint
+      vars:
+        conf_text: "{{ __verify_conf_slurp.content | b64decode }}"
+        peer_sections: "{{ conf_text.split('[Peer]') }}"
+        node2_section: "{{ peer_sections | select('search', '# Peer: node2\\.example\\.com') | first }}"
+        node3_section: "{{ peer_sections | select('search', '# Peer: node3\\.example\\.com') | first }}"
+      ansible.builtin.assert:
+        that:
+          - "'# Peer: node3.example.com' in conf_text"
+          - "'Endpoint = 192.0.2.12:51820' in node2_section"
+          - "'Endpoint' not in node3_section"
+        fail_msg: "wg0.conf must retain Endpoint for node2.example.com and omit Endpoint for node3.example.com"
+        success_msg: "wg0.conf peer Endpoint rendering verified for public and NAT peers"
+
     - name: Verify | Check WireGuard kernel module availability
       ansible.builtin.command: "modprobe -n wireguard"
       register: __verify_module_check

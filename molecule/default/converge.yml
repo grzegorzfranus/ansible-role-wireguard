@@ -22,6 +22,16 @@
         wireguard_endpoint: "192.0.2.12"
         __wireguard_public_key: "pOCSkrZRwni5dyxWn1+puxPZBrRqtoyd+dwrRAn4ogk="
       changed_when: false
+
+    - name: Add mock NAT peer without public endpoint to inventory group
+      ansible.builtin.add_host:
+        name: "node3.example.com"
+        groups: "wireguard"
+        ansible_host: "192.0.2.13"
+        wireguard_address: "10.8.0.13/24"
+        wireguard_endpoint: ""
+        __wireguard_public_key: "qPDTlsZSxoj6ezyXo2+qvyQaCsSrupze+exsSBo5phl="
+      changed_when: false
   tasks:
     - name: Converge | Include WireGuard role
       ansible.builtin.include_role:

@@ -49,7 +49,7 @@ argument_specs:
         type: str
 
       wireguard_endpoint:
-        description: Public IP address or FQDN for peers to connect to this host
+        description: Public IP address or FQDN for peers to connect to this host, or an empty string if the host has no public endpoint and only initiates connections
         type: str
 
       wireguard_mtu:
