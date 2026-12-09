@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/grzegorzfranus/ansible-role-wireguard/compare/v1.3.4...v1.4.0) (2026-12-09)
+
+
+### Features
+
+* **wireguard:** allow a peer without a public endpoint ([#39](https://github.com/grzegorzfranus/ansible-role-wireguard/issues/39)) ([#40](https://github.com/grzegorzfranus/ansible-role-wireguard/issues/40)) ([9e9392f](https://github.com/grzegorzfranus/ansible-role-wireguard/commit/9e9392f6a03ab2c6e44148dc0aeb92486b6a5cd7))
+
 ## [1.3.4](https://github.com/grzegorzfranus/ansible-role-wireguard/compare/v1.3.3...v1.3.4) (2026-10-27)
 
 
